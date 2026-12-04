@@ -1,0 +1,100 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=DM+Sans:wght@400;500;700&family=Montserrat:wght@700;800;900&display=swap');
+
+* {
+  font-family: 'DM Sans', sans-serif;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 25%, #7A0D15 0%, #4E060B 55%, #2B0205 100%);
+  margin: 0;
+  padding: 0;
+}
+
+.slide {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  display: none !important;
+}
+
+.slide.active {
+  display: flex !important;
+}
+
+.font-display {
+  font-family: 'Montserrat', sans-serif;
+}
+
+.font-script {
+  font-family: 'Caveat', cursive;
+}
+
+/* Efek Stiker Timbul Utama: "Find Your" (Marun + Outline Putih Tebal) */
+.sticker-title {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  color: #4E060B;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 12px #ffffff;
+  text-shadow: 0px 8px 18px rgba(0, 0, 0, 0.6);
+  letter-spacing: -0.02em;
+}
+
+/* Efek Stiker Timbul Utama: "Team" (Emas + Outline Putih Tebal) */
+.sticker-title-accent {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  color: #D97706;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 12px #ffffff;
+  text-shadow: 0px 8px 18px rgba(0, 0, 0, 0.6);
+  letter-spacing: -0.02em;
+}
+
+/* Efek Stiker Timbul Kecil: "PKM Corner UII" (Marun + Outline Putih Tipis) */
+.sticker-sub {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  color: #4E060B;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 4px #ffffff;
+  text-shadow: 0px 4px 10px rgba(0, 0, 0, 0.5);
+  letter-spacing: -0.01em;
+}
+
+/* Pola titik halus agar background marun tidak polos */
+.bg-pattern {
+  background-image: radial-gradient(rgba(251, 191, 36, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.input-field {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 0.75rem;
+  padding: 0.65rem 0.9rem;
+  color: #ffffff;
+  outline: none;
+}
+
+.input-field option {
+  background: #3A0408;
+  color: #ffffff;
+}
+
+.input-field:focus {
+  border-color: #fbbf24;
+}
+
+.animate-fade {
+  animation: fadeIn 0.45s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}

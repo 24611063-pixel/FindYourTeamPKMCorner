@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daftarkan Dirimu — PKM Corner UII</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=DM+Sans:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="form.css" />
+</head>
+<body>
+  <main class="split-page">
+    <!-- =====================================================================
+         SISI KIRI (50%): FOTO TIM PENUH + ELEMEN EDITORIAL
+         ===================================================================== -->
+    <section class="left-visual-pane">
+      <!-- Foto Utama Tim PKM -->
+      <img src="assets/pkm-corner.png" alt="Tim PKM Corner UII" class="left-full-photo" />
+
+      <!-- Logo Pojok Kiri Atas -->
+      <div class="brand-logos">
+        <img src="assets/logo-dk.png" alt="Logo Direktorat Pembinaan Kemahasiswaan UII" class="logo-item" />
+        <span class="logo-divider"></span>
+        <img src="assets/logo-pkm.png" alt="Logo PKM Corner UII" class="logo-item" />
+      </div>
+
+      <!-- Elemen Editorial di Ruang Dinding Putih -->
+      <div class="editorial-overlay">
+        <div class="script-wrapper">
+          <span class="script-eyebrow">Siap berkolaborasi di PKM?</span>
+          <svg class="handdrawn-arrow" width="34" height="22" viewBox="0 0 36 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M1.5 18C6.5 8.5 18.5 4.5 32.5 11.5M32.5 11.5L26.5 7M32.5 11.5L27 16.5" stroke="#d97706" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <h1 class="page-title">
+          Yuk, Cari Partner <span class="title-accent">sekarang!</span>
+        </h1>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SISI KANAN (50%): PANEL MARUN + NAVIGASI + KARTU FORM GENERAL
+         ===================================================================== -->
+    <section class="right-form-pane">
+      <div class="bg-dot-pattern"></div>
+
+      <!-- Navigasi Pojok Kanan Atas -->
+      <header class="right-top-nav">
+        <a href="slide2.html" class="btn-outline">Kembali</a>
+        <a href="direktori.html" class="btn-nav">Lihat Direktori</a>
+      </header>
+
+      <!-- Kartu Input Form General -->
+      <div class="form-container">
+        <form class="form-card" id="pkmRegistrationForm">
+          <div class="form-grid">
+            <!-- Baris 1: Identitas Dasar -->
+            <div class="form-group">
+              <label for="fullName">Nama Lengkap</label>
+              <input type="text" id="fullName" name="nama" required />
+            </div>
+
+            <div class="form-group">
+              <label for="studentId">NIM</label>
+              <input type="text" id="studentId" name="nim" required />
+            </div>
+
+            <!-- Baris 2: Akademik -->
+            <div class="form-group">
+              <label for="faculty">Fakultas</label>
+              <select id="faculty" name="fakultas" required>
+                <option value="" disabled selected></option>
+                <option value="FTI">Teknologi Industri (FTI)</option>
+                <option value="FTSP">Teknik Sipil & Perencanaan (FTSP)</option>
+                <option value="FIAI">Ilmu Agama Islam (FIAI)</option>
+                <option value="FBE">Bisnis & Ekonomika (FBE)</option>
+                <option value="FH">Hukum (FH)</option>
+                <option value="FK">Kedokteran (FK)</option>
+                <option value="FMIPA">Matematika & Ilmu Pengetahuan Alam (FMIPA)</option>
+                <option value="FPSB">Psikologi & Ilmu Sosial Budaya (FPSB)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="major">Program Studi</label>
+              <input type="text" id="major" name="prodi" required />
+            </div>
+
+            <!-- Baris 3: Kontak (Hanya Email Students UII) -->
+            <div class="form-group full-width">
+              <label for="email">Email Students UII</label>
+              <input type="email" id="email" name="email" required />
+            </div>
+
+            <!-- Baris 4: Status Kesiapan & Skema PKM -->
+            <div class="form-group">
+              <label for="ideaStatus">Status Kesiapan Ide</label>
+              <select id="ideaStatus" name="status_ide" required>
+                <option value="" disabled selected></option>
+                <option value="punya_ide">Sudah punya konsep/ide (Cari anggota)</option>
+                <option value="siap_gabung">Belum punya ide (Siap diajak gabung)</option>
+                <option value="diskusi_bareng">Terbuka diskusi ide bareng</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="pkmScheme">Skema PKM Diminati</label>
+              <select id="pkmScheme" name="skema" required>
+                <option value="" disabled selected></option>
+                <option value="PKM-RE">PKM-RE (Riset Eksakta)</option>
+                <option value="PKM-RSH">PKM-RSH (Riset Sosial Humaniora)</option>
+                <option value="PKM-K">PKM-K (Kewirausahaan)</option>
+                <option value="PKM-PM">PKM-PM (Pengabdian Masyarakat)</option>
+                <option value="PKM-PI">PKM-PI (Penerapan Iptek)</option>
+                <option value="PKM-KC">PKM-KC (Karsa Cipta)</option>
+                <option value="PKM-KI">PKM-KI (Karya Inovatif)</option>
+                <option value="PKM-VGK">PKM-VGK / GFT</option>
+                <option value="Fleksibel">Fleksibel / Belum Menentukan</option>
+              </select>
+            </div>
+
+            <!-- Baris Khusus (Muncul Otomatis Jika Memilih "Sudah punya konsep/ide") -->
+            <div class="form-group conditional-field hidden" id="memberCountGroup">
+              <label for="memberNeeds">Jumlah Anggota Dibutuhkan</label>
+              <select id="memberNeeds" name="anggota_dibutuhkan">
+                <option value="" disabled selected></option>
+                <option value="1">1 Orang</option>
+                <option value="2">2 Orang</option>
+                <option value="3">3 Orang</option>
+                <option value="4">4 Orang</option>
+              </select>
+            </div>
+
+            <div class="form-group conditional-field hidden" id="memberCriteriaGroup">
+              <label for="memberCriteria">Kriteria Anggota yang Dicari</label>
+              <input type="text" id="memberCriteria" name="kriteria_anggota" />
+            </div>
+
+            <!-- Baris Keahlian / Peran (Otomatis Disembunyikan Jika Sudah Punya Ide) -->
+            <div class="form-group full-width" id="skillsGroup">
+              <label for="skills">Keahlian / Peran yang Dikuasai</label>
+              <input type="text" id="skills" name="keahlian" required />
+            </div>
+
+            <!-- Baris Gambaran Ide / Catatan -->
+            <div class="form-group full-width">
+              <label for="ideShort">Gambaran Singkat Ide / Catatan Partner</label>
+              <textarea id="ideShort" name="deskripsi_ide" rows="3"></textarea>
+            </div>
+
+            <!-- Tombol Submit Utama -->
+            <div class="form-group full-width">
+              <button type="submit" class="btn-submit-primary">
+                Daftarkan Profil ke Direktori
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Script Toggle Kolom Khusus & Kirim Data ke Google Sheets -->
+  <script>
+    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx7thKwhRnCMmd8Y3ZFGa3JrZ_7Vj6BKsuu8xrrAzX4tuFSVXhbEdKaSZGPMzwPxF8L/exec';
+
+    const ideaStatusSelect = document.getElementById('ideaStatus');
+    const memberCountGroup = document.getElementById('memberCountGroup');
+    const memberCriteriaGroup = document.getElementById('memberCriteriaGroup');
+    const memberNeedsInput = document.getElementById('memberNeeds');
+    const memberCriteriaInput = document.getElementById('memberCriteria');
+
+    const skillsGroup = document.getElementById('skillsGroup');
+    const skillsInput = document.getElementById('skills');
+
+    const formElement = document.getElementById('pkmRegistrationForm');
+    const submitBtn = formElement.querySelector('.btn-submit-primary');
+
+    // Toggle kolom berdasarkan status kesiapan ide
+    ideaStatusSelect.addEventListener('change', function () {
+      const hasIdea = this.value === 'punya_ide';
+
+      if (hasIdea) {
+        // Munculkan jumlah & kriteria anggota
+        memberCountGroup.classList.remove('hidden');
+        memberCriteriaGroup.classList.remove('hidden');
+        memberNeedsInput.setAttribute('required', 'required');
+        memberCriteriaInput.setAttribute('required', 'required');
+
+        // Sembunyikan kolom keahlian/peran yang dikuasai
+        skillsGroup.classList.add('hidden');
+        skillsInput.removeAttribute('required');
+        skillsInput.value = '';
+      } else {
+        // Sembunyikan jumlah & kriteria anggota
+        memberCountGroup.classList.add('hidden');
+        memberCriteriaGroup.classList.add('hidden');
+        memberNeedsInput.removeAttribute('required');
+        memberCriteriaInput.removeAttribute('required');
+        memberNeedsInput.value = '';
+        memberCriteriaInput.value = '';
+
+        // Tampilkan kembali kolom keahlian/peran yang dikuasai
+        skillsGroup.classList.remove('hidden');
+        skillsInput.setAttribute('required', 'required');
+      }
+    });
+
+    // Kirim data ke Google Sheets lalu alihkan otomatis ke direktori.html
+    formElement.addEventListener('submit', async function (e) {
+      e.preventDefault();
+
+      const originalBtnText = submitBtn.textContent;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Menyimpan ke Direktori...';
+
+      const formData = new FormData(formElement);
+      const payload = Object.fromEntries(formData.entries());
+
+      try {
+        await fetch(GOOGLE_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        window.location.href = 'direktori.html?registered=1';
+      } catch (error) {
+        alert('Terjadi kendala saat mengirim data. Silakan coba lagi.');
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalBtnText;
+      }
+    });
+  </script>
+</body>
+</html>

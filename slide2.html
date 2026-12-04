@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mulai Langkahmu — Find Your Team PKM Corner</title>
+  <!-- Google Fonts: Montserrat, DM Sans, & Caveat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=DM+Sans:wght@400;500;600&family=Montserrat:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="slide2.css" />
+</head>
+<body>
+  <main class="slide-container">
+    <!-- Pola titik halus dekoratif di kanan atas -->
+    <div class="bg-dots" aria-hidden="true"></div>
+
+    <!-- Top Navigation Bar -->
+    <header class="top-bar">
+      <div class="brand-logos">
+        <!-- Pastikan path src sama dengan yang di index.html milikmu -->
+        <img src="assets/logo-dk.png" alt="Direktorat Pembinaan Kemahasiswaan" class="logo-item" />
+        <span class="logo-divider"></span>
+        <img src="assets/logo-pkm.png" alt="PKM Corner" class="logo-item" />
+      </div>
+
+      <nav class="top-nav">
+        <a href="index.html" class="btn-nav">Beranda</a>
+      </nav>
+    </header>
+
+    <!-- Main 2-Column Content -->
+    <section class="content-grid">
+      <!-- Kolom Kiri: Karakter & Elemen Visual Grafis -->
+      <div class="character-area">
+        <!-- Latar Bentuk Organik & Starburst Lembut (Tidak Pekat) -->
+        <svg class="backdrop-shapes" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Cahaya radial lembut di tengah -->
+          <defs>
+            <radialGradient id="softGoldGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FBBF24" stop-opacity="0.22" />
+              <stop offset="65%" stop-color="#88131B" stop-opacity="0.12" />
+              <stop offset="100%" stop-color="#4E060B" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <circle cx="235" cy="275" r="210" fill="url(#softGoldGlow)" />
+
+          <!-- Starburst / aksen sudut lembut marun terang transparan -->
+          <path d="M120 165L82 145L108 188L68 205L110 222L85 262L130 250Z" fill="#7F1119" fill-opacity="0.45" />
+          <path d="M330 140L375 115L358 168L405 182L355 208L372 252L325 225Z" fill="#7F1119" fill-opacity="0.42" />
+
+          <!-- Bentuk organik lembut (blob/wave) di belakang karakter -->
+          <path d="M148 160C185 132 238 152 268 188C298 224 345 235 362 280C379 325 352 388 305 415C258 442 162 440 120 400C78 360 72 292 98 242C116 208 118 182 148 160Z" fill="#A16228" fill-opacity="0.18" />
+          <path d="M172 195C210 175 260 198 282 236C304 274 328 320 302 365C276 410 195 418 152 385C109 352 105 288 128 242C142 214 148 208 172 195Z" fill="#B47B38" fill-opacity="0.14" />
+        </svg>
+
+        <!-- Sapaan Tulisan Tangan & Panah Lengkung Tipis (Tanpa Kotak) -->
+        <div class="callout-wrapper">
+          <p class="handwritten-note">Mau mulai<br />dari mana?</p>
+          <svg class="curved-arrow" viewBox="0 0 85 52" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M6 34C24 46 44 43 46 31C47 24 38 22 35 28C32 35 46 42 64 29C71 24 76 16 79 9" stroke="#FBBF24" stroke-width="1.8" stroke-linecap="round" />
+            <path d="M71 12L79 8L82 17" stroke="#FBBF24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+
+        <!-- Ikon Melayang 1: Lampu Ide (Warna Natural/Default Hangat) -->
+        <div class="floating-icon icon-bulb" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Sinar lampu -->
+            <line x1="32" y1="5" x2="32" y2="11" stroke="#FDE68A" stroke-width="2.5" stroke-linecap="round" />
+            <line x1="12" y1="14" x2="16" y2="18" stroke="#FDE68A" stroke-width="2.5" stroke-linecap="round" />
+            <line x1="52" y1="14" x2="48" y2="18" stroke="#FDE68A" stroke-width="2.5" stroke-linecap="round" />
+            <line x1="7" y1="31" x2="13" y2="31" stroke="#FDE68A" stroke-width="2.5" stroke-linecap="round" />
+            <line x1="51" y1="31" x2="57" y2="31" stroke="#FDE68A" stroke-width="2.5" stroke-linecap="round" />
+            <!-- Kaca bohlam -->
+            <path d="M21 31C21 24.9249 25.9249 20 32 20C38.0751 20 43 24.9249 43 31C43 35.1463 40.7061 38.7568 37.3193 40.6316C36.5082 41.0806 36 41.9355 36 42.8626V45H28V42.8626C28 41.9355 27.4918 41.0806 26.6807 40.6316C23.2939 38.7568 21 35.1463 21 31Z" fill="#FDE047" stroke="#78350F" stroke-width="2" />
+            <!-- Filamen dalam -->
+            <path d="M29 33C29 31.5 30.5 31 32 32.5C33.5 31 35 31.5 35 33V44M29 33V44" stroke="#92400E" stroke-width="1.8" stroke-linecap="round" />
+            <!-- Ulir dasar bohlam -->
+            <rect x="27" y="45" width="10" height="4" rx="1.5" fill="#E2E8F0" stroke="#475569" stroke-width="1.6" />
+            <rect x="28" y="49" width="8" height="3.5" rx="1.5" fill="#CBD5E1" stroke="#475569" stroke-width="1.6" />
+            <path d="M30 53H34" stroke="#334155" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+        </div>
+
+        <!-- Ikon Melayang 2: Orang Bersalaman (Warna Natural: Putih Gading & Emas) -->
+        <div class="floating-icon icon-handshake" aria-hidden="true">
+          <svg viewBox="0 0 84 74" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Orang Kiri (Krem/Putih Gading) -->
+            <circle cx="24" cy="16" r="7" fill="#F8FAFC" />
+            <path d="M13 33C13 28.5817 16.5817 25 21 25H27C30.5 25 33.5 27.2 35.2 30.2L42.5 37.5C43.8 38.8 43.8 40.9 42.5 42.2C41.2 43.5 39.1 43.5 37.8 42.2L31 36V63C31 64.933 29.433 66.5 27.5 66.5C25.567 66.5 24 64.933 24 63V48H22V63C22 64.933 20.433 66.5 18.5 66.5C16.567 66.5 15 64.933 15 63V45L12.8 42.8C11.5 41.5 11.5 39.4 12.8 38.1L13 33Z" fill="#F8FAFC" />
+
+            <!-- Orang Kanan (Emas Hangat) -->
+            <circle cx="60" cy="16" r="7" fill="#FBBF24" />
+            <path d="M71 33C71 28.5817 67.4183 25 63 25H57C53.5 25 50.5 27.2 48.8 30.2L41.5 37.5C40.2 38.8 40.2 40.9 41.5 42.2C42.8 43.5 44.9 43.5 46.2 42.2L53 36V63C53 64.933 54.567 66.5 56.5 66.5C58.433 66.5 60 64.933 60 63V48H62V63C62 64.933 63.567 66.5 65.5 66.5C67.433 66.5 69 64.933 69 63V45L71.2 42.8C72.5 41.5 72.5 39.4 71.2 38.1L71 33Z" fill="#FBBF24" />
+          </svg>
+        </div>
+
+        <!-- Foto Utama Mahasiswi PKM (Ukuran Medium Proporsional) -->
+        <div class="character-wrapper">
+          <img
+            src="assets/talent1.png"
+            alt="Mahasiswa PKM Corner"
+            class="character-img"
+          />
+        </div>
+      </div>
+
+      <!-- Kolom Kanan: Judul & 2 Kartu Aksi -->
+      <div class="action-area">
+        <div class="heading-group">
+          <h1 class="main-title">
+            <span class="text-white">Mulai</span>
+            <span class="text-gold">Langkahmu</span>
+          </h1>
+          <p class="subtitle">
+            Daftarkan kebutuhanmu atau jelajahi mahasiswa PKM yang siap berkolaborasi.
+          </p>
+        </div>
+
+        <div class="cards-grid">
+          <!-- Kartu 1: Pendaftaran -->
+          <article class="role-card">
+            <div class="card-body">
+              <span class="micro-tag">PENDAFTARAN</span>
+              <h2 class="card-title">Daftarkan<br />Dirimu</h2>
+              <p class="card-desc">
+                Isi form sebagai Ketua Tim atau Pencari Tim.
+              </p>
+            </div>
+            <a href="form.html" class="btn-card">Isi Form</a>
+          </article>
+
+          <!-- Kartu 2: Eksplorasi Direktori -->
+          <article class="role-card">
+            <div class="card-body">
+              <span class="micro-tag">EKSPLORASI</span>
+              <h2 class="card-title">Lihat<br />Direktori</h2>
+              <p class="card-desc">
+                Cek daftar tim open recruitment atau kandidat siap gabung.
+              </p>
+            </div>
+            <a href="direktori.html" class="btn-card">Buka Direktori</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

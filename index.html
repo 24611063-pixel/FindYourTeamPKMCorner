@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Find Your Team — PKM Corner UII</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="text-white antialiased selection:bg-amber-400 selection:text-[#4E060B]">
+
+  <!-- ========================================================= -->
+  <!-- SLIDE 1: WELCOME SCREEN                                   -->
+  <!-- ========================================================= -->
+  <section id="slide-welcome" class="slide active bg-pattern flex flex-col items-center justify-center text-center px-6 relative">
+    
+    <!-- Header Logo Pojok Kiri Atas (Logo Direktorat + Logo PKM Corner) -->
+    <div class="absolute top-6 left-6 md:top-8 md:left-10 flex items-center gap-3 md:gap-4 z-20">
+      <!-- 1. Logo Direktorat (DPK UII) -->
+      <img 
+        src="assets/logo-dk.png" 
+        alt="Logo Direktorat Pembinaan Kemahasiswaan UII" 
+        class="h-10 md:h-12 w-auto object-contain" 
+      />
+      
+      <!-- Garis Pemisah Tipis -->
+      <div class="h-7 md:h-8 w-[1px] bg-white/25"></div>
+
+      <!-- 2. Logo PKM Corner UII -->
+      <img 
+        src="assets/logo-pkm.png" 
+        alt="Logo PKM Corner UII" 
+        class="h-10 md:h-12 w-auto object-contain" 
+      />
+    </div>
+
+    <!-- Blok Konten Utama Nge-Fit Tepat di Tengah Layar -->
+    <div class="max-w-4xl flex flex-col items-center animate-fade relative z-10">
+      
+      <!-- Wrapper Tata Letak Asimetris Judul Utama -->
+      <div class="relative inline-flex flex-col mb-7">
+        
+        <!-- 1. Official Platform (Rata Kiri Atas di atas "Find") -->
+        <span class="font-script text-amber-400 text-2xl md:text-3xl -rotate-3 self-start -ml-2 md:-ml-5 mb-1 drop-shadow">
+          Official Platform
+        </span>
+
+        <!-- 2. Find Your Team (Fokus Utama Lebih Besar & Proporsional di Tengah) -->
+        <h1 class="text-5xl sm:text-6xl md:text-7xl flex items-center justify-center gap-3 md:gap-4 px-2">
+          <span class="sticker-title">Find Your</span>
+          <span class="sticker-title-accent">Team</span>
+        </h1>
+
+        <!-- 3. by PKM Corner UII (Rata Kanan Bawah di bawah "Team") -->
+        <div class="self-end -mr-1 md:-mr-4 mt-2 flex items-center gap-1.5">
+          <span class="font-script text-amber-300 text-xl md:text-2xl">by</span>
+          <span class="sticker-sub text-base md:text-lg">
+            PKM Corner UII
+          </span>
+        </div>
+
+      </div>
+
+      <!-- Deskripsi Singkat (2 Baris Melebar) -->
+      <p class="text-red-100/90 text-sm md:text-base max-w-xl leading-relaxed mb-8 font-normal">
+        Media penghubung mahasiswa Universitas Islam Indonesia dalam mencari dan membangun kolaborasi tim PKM lintas disiplin ilmu.
+      </p>
+
+     <!-- Tombol Mulai -->
+<button onclick="window.location.href='slide2.html'" class="font-display px-10 py-4 rounded-2xl bg-amber-400 hover:bg-amber-300 text-[#4E060B] font-extrabold text-sm md:text-base tracking-wide shadow-[0_8px_25px_rgba(245,158,11,0.35)] transition transform hover:-translate-y-0.5 cursor-pointer">
+  Mulai Sekarang →
+</button>
+
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- SLIDE 2: ROLE SELECTION (SIAP DIPOLES SELANJUTNYA)         -->
+  <!-- ========================================================= -->
+  <section id="slide-role" class="slide bg-pattern flex flex-col items-center justify-center px-6 relative">
+    <div class="max-w-4xl w-full text-center animate-fade">
+      <span class="font-script text-amber-400 text-2xl block mb-1">Langkah 1 dari 3</span>
+      <h2 class="font-display text-3xl md:text-4xl font-black text-white mb-3">
+        Pilih Peran Kolaborasimu
+      </h2>
+      <p class="text-red-100/80 text-sm md:text-base mb-8">
+        Sesuaikan dengan kebutuhan tim PKM yang sedang kamu bangun atau cari saat ini.
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 text-left">
+        <!-- Card 1: Ketua Tim -->
+        <div onclick="selectRole('Ketua Tim')" class="p-6 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 hover:border-amber-400 transition cursor-pointer group">
+          <div class="w-11 h-11 rounded-xl bg-amber-400/20 text-amber-400 flex items-center justify-center font-display font-black text-lg mb-4 group-hover:bg-amber-400 group-hover:text-[#4E060B] transition">
+            01
+          </div>
+          <h3 class="font-display font-bold text-lg text-white mb-2">Ketua Tim (Open Recruitment)</h3>
+          <p class="text-xs text-red-100/80 leading-relaxed">
+            Sudah memiliki ide/judul PKM dan sedang mencari anggota lintas prodi untuk melengkapi struktur tim.
+          </p>
+        </div>
+
+        <!-- Card 2: Pencari Tim -->
+        <div onclick="selectRole('Pencari Tim')" class="p-6 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 hover:border-amber-400 transition cursor-pointer group">
+          <div class="w-11 h-11 rounded-xl bg-amber-400/20 text-amber-400 flex items-center justify-center font-display font-black text-lg mb-4 group-hover:bg-amber-400 group-hover:text-[#4E060B] transition">
+            02
+          </div>
+          <h3 class="font-display font-bold text-lg text-white mb-2">Pencari Tim (Siap Bergabung)</h3>
+          <p class="text-xs text-red-100/80 leading-relaxed">
+            Memiliki keahlian khusus (desain, riset, keuangan, dll.) dan siap bergabung ke tim PKM yang membutuhkan.
+          </p>
+        </div>
+
+        <!-- Card 3: Volunteer -->
+        <div onclick="selectRole('Volunteer')" class="p-6 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 hover:border-amber-400 transition cursor-pointer group">
+          <div class="w-11 h-11 rounded-xl bg-amber-400/20 text-amber-400 flex items-center justify-center font-display font-black text-lg mb-4 group-hover:bg-amber-400 group-hover:text-[#4E060B] transition">
+            03
+          </div>
+          <h3 class="font-display font-bold text-lg text-white mb-2">Volunteer / Pendukung</h3>
+          <p class="text-xs text-red-100/80 leading-relaxed">
+            Ingin berkontribusi membantu riset lapangan, responden, atau dukungan teknis untuk tim PKM UII.
+          </p>
+        </div>
+      </div>
+
+      <button onclick="goToSlide('slide-welcome')" class="mt-8 text-xs text-red-200/60 hover:text-amber-300 transition cursor-pointer">
+        ← Kembali ke Beranda
+      </button>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- SLIDE 3, 4, 5 (PLACEHOLDER STRUKTUR SPA)                  -->
+  <!-- ========================================================= -->
+  <section id="slide-form" class="slide bg-pattern flex flex-col items-center justify-center px-6">
+    <div class="text-center">
+      <h2 class="font-display text-2xl font-bold mb-2">Form Pendaftaran (<span id="selected-role-label" class="text-amber-400"></span>)</h2>
+      <p class="text-sm text-red-100/80 mb-6">Siap diisi & dihubungkan ke Google Sheets.</p>
+      <button onclick="goToSlide('slide-role')" class="px-5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-sm cursor-pointer">← Ganti Peran</button>
+    </div>
+  </section>
+
+  <section id="slide-admin-login" class="slide bg-pattern flex flex-col items-center justify-center px-6">
+    <div class="text-center">
+      <h2 class="font-display text-2xl font-bold mb-4">Portal Admin PKM Corner</h2>
+      <button onclick="goToSlide('slide-welcome')" class="px-5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-sm cursor-pointer">← Kembali</button>
+    </div>
+  </section>
+
+  <script>
+    // Variabel global menyimpan peran terpilih
+    let currentRole = "";
+
+    // Fungsi berpindah slide
+    function goToSlide(slideId) {
+      const allSlides = document.querySelectorAll('.slide');
+      allSlides.forEach(function(slide) {
+        slide.classList.remove('active');
+      });
+
+      const targetSlide = document.getElementById(slideId);
+      if (targetSlide) {
+        targetSlide.classList.add('active');
+      }
+    }
+
+    // Fungsi saat user memilih role di Slide 2
+    function selectRole(roleName) {
+      currentRole = roleName;
+      const roleLabel = document.getElementById('selected-role-label');
+      if (roleLabel) {
+        roleLabel.textContent = roleName;
+      }
+      goToSlide('slide-form');
+    }
+  </script>
+</body>
+</html>

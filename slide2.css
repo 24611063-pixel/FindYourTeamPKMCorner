@@ -1,0 +1,423 @@
+/* =========================================
+   RESET & VARIABEL WARNA
+   ========================================= */
+:root {
+  --maroon-dark: #360408;
+  --maroon-main: #4e060b;
+  --maroon-light: #6d0b12;
+  --gold-primary: #fbbf24;
+  --gold-hover: #f59e0b;
+  --text-white: #ffffff;
+  --text-muted: rgba(255, 255, 255, 0.78);
+  --card-bg: rgba(255, 255, 255, 0.06);
+  --card-border: rgba(255, 255, 255, 0.14);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background-color: var(--maroon-dark);
+  color: var(--text-white);
+  overflow-x: hidden;
+}
+
+/* =========================================
+   CONTAINER UTAMA (100VH DESKTOP)
+   ========================================= */
+.slide-container {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  height: 100vh;
+  background: radial-gradient(circle at 26% 52%, var(--maroon-light) 0%, var(--maroon-main) 45%, var(--maroon-dark) 100%);
+  display: flex;
+  flex-direction: column;
+  padding: 5.5rem 4rem 0 4rem;
+  overflow: hidden;
+}
+
+.bg-dots {
+  position: absolute;
+  top: 12%;
+  right: 12%;
+  width: 280px;
+  height: 160px;
+  background-image: radial-gradient(rgba(251, 191, 36, 0.16) 1.5px, transparent 1.5px);
+  background-size: 24px 24px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* =========================================
+   HEADER & NAVIGASI ATAS (PRESISI POJOK SEPERTI INDEX.HTML)
+   ========================================= */
+.top-bar {
+  position: absolute;
+  top: 2rem;      /* setara md:top-8 (32px) */
+  left: 2.5rem;   /* setara md:left-10 (40px) */
+  right: 2.5rem;  /* sejajar rapi di pojok kanan */
+  z-index: 20;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand-logos {
+  display: flex;
+  align-items: center;
+  gap: 1rem; /* setara md:gap-4 */
+}
+
+.logo-item {
+  height: 48px; /* setara md:h-12 */
+  width: auto;
+  object-fit: contain;
+}
+
+.logo-divider {
+  width: 1px;
+  height: 32px; /* setara md:h-8 */
+  background-color: rgba(255, 255, 255, 0.25);
+}
+
+.btn-nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--gold-primary);
+  color: var(--maroon-dark);
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 0.65rem 1.75rem;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-nav:hover {
+  background-color: var(--gold-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(251, 191, 36, 0.25);
+}
+
+/* =========================================
+   GRID UTAMA (KIRI KARAKTER, KANAN KARTU)
+   ========================================= */
+.content-grid {
+  position: relative;
+  z-index: 5;
+  flex: 1;
+  display: grid;
+  grid-template-columns: 44% 56%;
+  align-items: center;
+  gap: 1.5rem;
+  height: calc(100vh - 5.5rem);
+}
+
+/* =========================================
+   KOLOM KIRI: KARAKTER & ELEMEN GRAFIS
+   ========================================= */
+.character-area {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.backdrop-shapes {
+  position: absolute;
+  bottom: 0;
+  left: 44%;
+  transform: translateX(-50%);
+  width: 480px;
+  height: 480px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.character-wrapper {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-right: 16%;
+}
+
+.character-img {
+  height: 83vh;
+  max-height: 700px;
+  width: auto;
+  object-fit: contain;
+  object-position: bottom center;
+  display: block;
+}
+
+.callout-wrapper {
+  position: absolute;
+  top: 21%;
+  right: 17%;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+
+.handwritten-note {
+  font-family: 'Caveat', cursive;
+  font-size: 1.75rem;
+  line-height: 1.1;
+  color: var(--gold-primary);
+  transform: rotate(-6deg);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+.curved-arrow {
+  width: 68px;
+  height: 42px;
+  margin-top: 2px;
+  margin-left: -12px;
+}
+
+.floating-icon {
+  position: absolute;
+  z-index: 4;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.25));
+  animation: floatGentle 4.5s ease-in-out infinite;
+}
+
+.icon-bulb {
+  top: 28%;
+  left: 4%;
+  width: 52px;
+  height: 52px;
+  transform: rotate(-10deg);
+}
+
+.icon-handshake {
+  top: 43%;
+  right: 10%;
+  width: 64px;
+  height: 56px;
+  animation-delay: 1.2s;
+}
+
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* =========================================
+   KOLOM KANAN: JUDUL & 2 KARTU AKSI
+   ========================================= */
+.action-area {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-right: 1rem;
+  padding-bottom: 1.5rem;
+}
+
+.heading-group {
+  margin-bottom: 2rem;
+}
+
+.main-title {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: clamp(2.25rem, 3.6vw, 3.25rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.65rem;
+}
+
+.text-white {
+  color: var(--text-white);
+}
+
+.text-gold {
+  color: var(--gold-primary);
+  margin-left: 0.35rem;
+}
+
+.subtitle {
+  font-size: 1rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  max-width: 540px;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  max-width: 660px;
+}
+
+.role-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--card-border);
+  border-radius: 24px;
+  padding: 2rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 290px;
+  transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.role-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(251, 191, 36, 0.45);
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.micro-tag {
+  display: inline-block;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--gold-primary);
+  margin-bottom: 0.85rem;
+}
+
+.card-title {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 1.45rem;
+  line-height: 1.25;
+  color: var(--text-white);
+  margin-bottom: 0.75rem;
+}
+
+.card-desc {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+  margin-bottom: 1.75rem;
+}
+
+.btn-card {
+  display: block;
+  width: 100%;
+  text-align: center;
+  background-color: var(--gold-primary);
+  color: var(--maroon-dark);
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 0.92rem;
+  padding: 0.8rem 1.25rem;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-card:hover {
+  background-color: var(--gold-hover);
+}
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+@media (max-width: 992px) {
+  .slide-container {
+    height: auto;
+    min-height: 100vh;
+    padding: 5.5rem 2rem 3rem 2rem;
+  }
+
+  .content-grid {
+    grid-template-columns: 1fr;
+    height: auto;
+    gap: 2.5rem;
+    margin-top: 1rem;
+  }
+
+  .character-area {
+    order: 2;
+    min-height: 380px;
+  }
+
+  .character-wrapper {
+    justify-content: center;
+    padding-right: 0;
+  }
+
+  .character-img {
+    height: auto;
+    max-height: 360px;
+  }
+
+  .callout-wrapper {
+    top: 4%;
+    right: 12%;
+  }
+
+  .icon-bulb {
+    top: 18%;
+    left: 14%;
+  }
+
+  .icon-handshake {
+    top: 38%;
+    right: 12%;
+  }
+
+  .action-area {
+    order: 1;
+    padding-right: 0;
+    padding-bottom: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .slide-container {
+    padding: 5rem 1.5rem 3rem 1.5rem;
+  }
+
+  .top-bar {
+    top: 1.5rem;   /* setara top-6 (24px) */
+    left: 1.5rem;  /* setara left-6 (24px) */
+    right: 1.5rem;
+  }
+
+  .brand-logos {
+    gap: 0.75rem; /* setara gap-3 */
+  }
+
+  .logo-item {
+    height: 40px; /* setara h-10 */
+  }
+
+  .logo-divider {
+    height: 28px; /* setara h-7 */
+  }
+}
+
+@media (max-width: 600px) {
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .role-card {
+    min-height: auto;
+  }
+}
