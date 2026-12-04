@@ -123,44 +123,40 @@ body {
 /* =========================================
    KOLOM KIRI: KARAKTER & ELEMEN GRAFIS
    ========================================= */
-.character-area {
-  position: relative;
-  height: 100%;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-}
+/* Area karakter dibuat menempel rapat di bagian bawah & memotong ruang kosong */
+  .character-area {
+    order: 1;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    height: 360px !important;
+    min-height: 360px !important;
+    padding-top: 24px;
+    padding-bottom: 0 !important;
+    margin-bottom: 0 !important;
+    overflow: hidden !important; /* Potong bagian bawah foto agar menempel rata di garis bawah */
+    border-bottom: 1px solid rgba(251, 191, 36, 0.28);
+  }
 
-.backdrop-shapes {
-  position: absolute;
-  bottom: 0;
-  left: 44%;
-  transform: translateX(-50%);
-  width: 480px;
-  height: 480px;
-  pointer-events: none;
-  z-index: 1;
-}
+  .character-wrapper {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    margin-bottom: 0 !important;
+  }
 
-.character-wrapper {
-  position: relative;
-  z-index: 3;
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  padding-right: 16%;
-}
-
-.character-img {
-  height: 83vh;
-  max-height: 700px;
-  width: auto;
-  object-fit: contain;
-  object-position: bottom center;
-  display: block;
-}
+  /* Zoom foto model dari titik bawah agar lebih besar & tidak mengambang */
+  .character-img {
+    height: 335px !important;
+    max-height: none !important;
+    width: auto !important;
+    object-fit: contain;
+    transform: scale(1.5) translateY(8px) !important;
+    transform-origin: bottom center !important;
+    display: block;
+  }
 
 .callout-wrapper {
   position: absolute;
@@ -344,129 +340,117 @@ body {
     -webkit-overflow-scrolling: touch;
   }
 
-  /* Hapus hiasan pola titik khusus di tampilan HP */
+  /* Sembunyikan foto talent, lingkaran belakang, tulisan tangan, ikon melayang & titik-titik khusus di HP */
+  .character-area,
   .bg-dots {
     display: none !important;
   }
 
   .slide-container {
     width: 100% !important;
-    max-width: 100vw !important;
+    max-width: 100% !important;
     height: auto !important;
     min-height: 100vh;
     overflow-x: hidden !important;
-    padding: 16px 16px 48px 16px;
-    justify-content: flex-start;
+    padding: 18px 18px 40px 18px !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
   }
 
-  /* Bar atas: pastikan logo & tombol Beranda muat utuh di layar HP tanpa kepotong */
+  /* Navbar atas: ukuran logo sama seperti halaman lain (28px) & tombol Beranda sejajar rapi */
   .top-bar {
     position: relative;
     z-index: 30;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
     width: 100% !important;
     max-width: 100% !important;
-    gap: 8px;
-    margin-bottom: 24px;
+    margin: 0 0 28px 0 !important;
+    padding: 0 !important;
+    gap: 10px !important;
+    box-sizing: border-box !important;
   }
 
   .brand-logos {
-    gap: 6px;
-    flex-shrink: 1;
-    min-width: 0;
-    overflow: hidden;
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    flex-shrink: 1 !important;
+    min-width: 0 !important;
   }
 
   .logo-item {
-    height: 20px;
-    max-width: 84px;
-    width: auto;
+    height: 28px !important;
+    max-width: none !important;
+    width: auto !important;
+    object-fit: contain;
   }
 
   .logo-divider {
-    height: 16px;
-    flex-shrink: 0;
+    height: 20px !important;
+    flex-shrink: 0 !important;
   }
 
   .btn-nav {
-    padding: 7px 14px;
-    font-size: 0.78rem;
-    white-space: nowrap;
-    flex-shrink: 0;
+    padding: 7px 14px !important;
+    font-size: 0.8rem !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    margin-left: auto !important;
   }
 
-  /* Susun 1 Kolom Atas-Bawah: Foto di ATAS, Judul & Kartu di BAWAH */
+  /* Grid berubah menjadi 1 kolom penuh berisi Judul & 2 Kartu Aksi */
   .content-grid {
-    grid-template-columns: 1fr !important;
-    gap: 24px;
-    margin-top: 0;
-    width: 100%;
-  }
-
-  .character-area {
-    order: 1;
-    min-height: 365px;
-    padding-top: 48px;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: auto 0 !important;
+    gap: 0 !important;
   }
 
   .action-area {
-    order: 2;
-    padding-bottom: 0;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-bottom: 0 !important;
     text-align: center;
   }
 
+  .heading-group {
+    margin-bottom: 24px !important;
+  }
+
+  .main-title {
+    font-size: 2rem !important;
+    line-height: 1.15 !important;
+    margin-bottom: 10px !important;
+  }
+
   .subtitle {
-    margin: 0 auto;
-    font-size: 0.94rem;
+    margin: 0 auto !important;
+    font-size: 0.94rem !important;
+    max-width: 420px !important;
   }
 
   /* 2 Kartu ditumpuk atas-bawah penuh */
   .cards-grid {
+    display: grid !important;
     grid-template-columns: 1fr !important;
-    gap: 16px;
-    width: 100%;
+    gap: 16px !important;
+    width: 100% !important;
+    max-width: 100% !important;
     text-align: center;
   }
 
   .role-card {
-    width: 100%;
-    padding: 22px 20px;
-    gap: 18px;
-  }
-
-  /* Skala foto & elemen dekorasi */
-  .backdrop-shapes {
-    width: 280px;
-    height: 280px;
-    bottom: 6px;
-  }
-
-  .character-img {
-    max-height: 280px;
-  }
-
-  /* Posisikan tulisan "Mau mulai dari mana?" & panah lebih turun di dekat bahu kanan */
-  .callout-wrapper {
-    top: 64px;
-    right: 8px;
-  }
-
-  .handwritten-note {
-    font-size: 1.2rem;
-  }
-
-  .curved-arrow {
-    width: 46px;
-    height: 28px;
-  }
-
-  .icon-bulb { width: 38px; height: 38px; top: 68px; left: 10px; }
-  .icon-handshake { width: 46px; height: 40px; top: 168px; right: 8px; }
-  .icon-doc { width: 36px; height: 36px; bottom: 42px; left: 10px; }
-  .icon-target { width: 36px; height: 36px; bottom: 26px; right: 12px; }
-}
-
-@media (max-width: 560px) {
-  .main-title {
-    font-size: 1.95rem;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 22px 20px !important;
+    gap: 18px !important;
+    box-sizing: border-box !important;
   }
 }
