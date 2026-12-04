@@ -9,6 +9,93 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=DM+Sans:wght@400;500;600&family=Montserrat:wght@700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="slide2.css" />
+
+  <!-- Penyesuaian ukuran & posisi elemen visual baru -->
+  <style>
+    .character-area {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    /* Ukuran & posisi bentuk geometris belakang agar tegas & pas dengan model */
+    .backdrop-shapes {
+      position: absolute;
+      width: 440px;
+      height: 440px;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .character-wrapper {
+      position: relative;
+      z-index: 3;
+    }
+
+    .floating-icon {
+      position: absolute;
+      z-index: 4;
+      pointer-events: none;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.32));
+      animation: floatGentle 4.2s ease-in-out infinite;
+    }
+
+    /* Kiri Atas: Bohlam Ide */
+    .icon-bulb {
+      width: 56px;
+      height: 56px;
+      top: 78px;
+      left: 28px;
+      animation-delay: 0s;
+    }
+
+    /* Kanan Tengah: Kolaborasi Tim */
+    .icon-handshake {
+      width: 72px;
+      height: 64px;
+      top: 175px;
+      right: 18px;
+      animation-delay: 0.9s;
+    }
+
+    /* Kiri Bawah: Dokumen Proposal / Riset */
+    .icon-doc {
+      width: 52px;
+      height: 52px;
+      bottom: 85px;
+      left: 24px;
+      animation-delay: 1.6s;
+    }
+
+    /* Kanan Bawah: Target Lolos PIMNAS */
+    .icon-target {
+      width: 52px;
+      height: 52px;
+      bottom: 65px;
+      right: 32px;
+      animation-delay: 2.2s;
+    }
+
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    @media (max-width: 768px) {
+      .backdrop-shapes {
+        width: 340px;
+        height: 340px;
+      }
+      .icon-bulb { width: 46px; height: 46px; left: 10px; }
+      .icon-handshake { width: 58px; height: 52px; right: 8px; }
+      .icon-doc { width: 44px; height: 44px; left: 10px; }
+      .icon-target { width: 44px; height: 44px; right: 12px; }
+    }
+  </style>
 </head>
 <body>
   <main class="slide-container">
@@ -18,7 +105,6 @@
     <!-- Top Navigation Bar -->
     <header class="top-bar">
       <div class="brand-logos">
-        <!-- Pastikan path src sama dengan yang di index.html milikmu -->
         <img src="logo-dk.png" alt="Direktorat Pembinaan Kemahasiswaan" class="logo-item" />
         <span class="logo-divider"></span>
         <img src="logo-pkm.png" alt="PKM Corner" class="logo-item" />
@@ -33,70 +119,116 @@
     <section class="content-grid">
       <!-- Kolom Kiri: Karakter & Elemen Visual Grafis -->
       <div class="character-area">
-        <!-- Latar Bentuk Organik & Starburst Lembut (Tidak Pekat) -->
+        <!-- Latar Bentuk Geometris Tegas (Lingkaran, Kapsul Lonjong Miring & Sparkle) -->
         <svg class="backdrop-shapes" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <!-- Cahaya radial lembut di tengah -->
           <defs>
             <radialGradient id="softGoldGlow" cx="50%" cy="50%" r="50%">
               <stop offset="0%" stop-color="#FBBF24" stop-opacity="0.22" />
-              <stop offset="65%" stop-color="#88131B" stop-opacity="0.12" />
+              <stop offset="65%" stop-color="#991B1B" stop-opacity="0.16" />
               <stop offset="100%" stop-color="#4E060B" stop-opacity="0" />
             </radialGradient>
+            <linearGradient id="pillMaroonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#B91C1C" stop-opacity="0.45" />
+              <stop offset="100%" stop-color="#7F1D1D" stop-opacity="0.15" />
+            </linearGradient>
           </defs>
-          <circle cx="235" cy="275" r="210" fill="url(#softGoldGlow)" />
 
-          <!-- Starburst / aksen sudut lembut marun terang transparan -->
-          <path d="M120 165L82 145L108 188L68 205L110 222L85 262L130 250Z" fill="#7F1119" fill-opacity="0.45" />
-          <path d="M330 140L375 115L358 168L405 182L355 208L372 252L325 225Z" fill="#7F1119" fill-opacity="0.42" />
+          <!-- Cahaya radial lembut -->
+          <circle cx="250" cy="270" r="225" fill="url(#softGoldGlow)" />
 
-          <!-- Bentuk organik lembut (blob/wave) di belakang karakter -->
-          <path d="M148 160C185 132 238 152 268 188C298 224 345 235 362 280C379 325 352 388 305 415C258 442 162 440 120 400C78 360 72 292 98 242C116 208 118 182 148 160Z" fill="#A16228" fill-opacity="0.18" />
-          <path d="M172 195C210 175 260 198 282 236C304 274 328 320 302 365C276 410 195 418 152 385C109 352 105 288 128 242C142 214 148 208 172 195Z" fill="#B47B38" fill-opacity="0.14" />
+          
+
+          <!-- Aksen Sparkle / Bintang 4 Sudut Tajam -->
+          <!-- Aksen Sparkle / Bintang 4 Sudut Tajam -->
+<!-- Bintang 1 (Kiri Atas - Bawaan) -->
+<path d="M132 118L136 130L148 134L136 138L132 150L128 138L116 134L128 130L132 118Z" fill="#FBBF24" fill-opacity="0.7" />
+
+<!-- Bintang 2 (Kanan Tengah - Bawaan) -->
+<path d="M368 232L371 241L380 244L371 247L368 256L365 247L356 244L365 241L368 232Z" fill="#FDE68A" fill-opacity="0.65" />
+
+<!-- Bintang 3 (Tambahan: Kiri Bawah dekat siku) -->
+<path d="M0 -16 L4 -4 L16 0 L4 4 L0 16 L-4 4 L-16 0 L-4 -4 Z" transform="translate(88, 285) scale(0.95)" fill="#FBBF24" fill-opacity="0.75" />
+
+<!-- Bintang 4 (Tambahan: Kanan Atas dekat tulisan) -->
+<path d="M0 -16 L4 -4 L16 0 L4 4 L0 16 L-4 4 L-16 0 L-4 -4 Z" transform="translate(335, 115) scale(0.75)" fill="#FDE68A" fill-opacity="0.8" />
+
+<!-- Bintang 5 (Tambahan: Kanan Bawah) -->
+<path d="M0 -16 L4 -4 L16 0 L4 4 L0 16 L-4 4 L-16 0 L-4 -4 Z" transform="translate(415, 290) scale(1.1)" fill="#FBBF24" fill-opacity="0.65" />
         </svg>
 
-        <!-- Sapaan Tulisan Tangan & Panah Lengkung Tipis (Tanpa Kotak) -->
+        <!-- Sapaan Tulisan Tangan & Panah Lengkung Tipis -->
         <div class="callout-wrapper">
           <p class="handwritten-note">Mau mulai<br />dari mana?</p>
           <svg class="curved-arrow" viewBox="0 0 85 52" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M6 34C24 46 44 43 46 31C47 24 38 22 35 28C32 35 46 42 64 29C71 24 76 16 79 9" stroke="#FBBF24" stroke-width="1.8" stroke-linecap="round" />
-            <path d="M71 12L79 8L82 17" stroke="#FBBF24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M6 34C24 46 44 43 46 31C47 24 38 22 35 28C32 35 46 42 64 29C71 24 76 16 79 9" stroke="#FBBF24" stroke-width="2" stroke-linecap="round" />
+            <path d="M71 12L79 8L82 17" stroke="#FBBF24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
         </div>
 
-        <!-- Ikon Melayang 1: Lampu Ide (Warna Natural/Default Hangat) -->
+        <!-- Ikon Melayang 1: Lampu Ide -->
         <div class="floating-icon icon-bulb" aria-hidden="true">
           <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <!-- Sinar lampu -->
             <line x1="32" y1="5" x2="32" y2="11" stroke="#FDE68A" stroke-width="2.5" stroke-linecap="round" />
             <line x1="12" y1="14" x2="16" y2="18" stroke="#FDE68A" stroke-width="2.5" stroke-linecap="round" />
             <line x1="52" y1="14" x2="48" y2="18" stroke="#FDE68A" stroke-width="2.5" stroke-linecap="round" />
             <line x1="7" y1="31" x2="13" y2="31" stroke="#FDE68A" stroke-width="2.5" stroke-linecap="round" />
             <line x1="51" y1="31" x2="57" y2="31" stroke="#FDE68A" stroke-width="2.5" stroke-linecap="round" />
-            <!-- Kaca bohlam -->
             <path d="M21 31C21 24.9249 25.9249 20 32 20C38.0751 20 43 24.9249 43 31C43 35.1463 40.7061 38.7568 37.3193 40.6316C36.5082 41.0806 36 41.9355 36 42.8626V45H28V42.8626C28 41.9355 27.4918 41.0806 26.6807 40.6316C23.2939 38.7568 21 35.1463 21 31Z" fill="#FDE047" stroke="#78350F" stroke-width="2" />
-            <!-- Filamen dalam -->
             <path d="M29 33C29 31.5 30.5 31 32 32.5C33.5 31 35 31.5 35 33V44M29 33V44" stroke="#92400E" stroke-width="1.8" stroke-linecap="round" />
-            <!-- Ulir dasar bohlam -->
             <rect x="27" y="45" width="10" height="4" rx="1.5" fill="#E2E8F0" stroke="#475569" stroke-width="1.6" />
             <rect x="28" y="49" width="8" height="3.5" rx="1.5" fill="#CBD5E1" stroke="#475569" stroke-width="1.6" />
             <path d="M30 53H34" stroke="#334155" stroke-width="2.2" stroke-linecap="round" />
           </svg>
         </div>
 
-        <!-- Ikon Melayang 2: Orang Bersalaman (Warna Natural: Putih Gading & Emas) -->
+        <!-- Ikon Melayang 2: Kolaborasi Tim Proporsional (Revisi Baru) -->
         <div class="floating-icon icon-handshake" aria-hidden="true">
-          <svg viewBox="0 0 84 74" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <!-- Orang Kiri (Krem/Putih Gading) -->
-            <circle cx="24" cy="16" r="7" fill="#F8FAFC" />
-            <path d="M13 33C13 28.5817 16.5817 25 21 25H27C30.5 25 33.5 27.2 35.2 30.2L42.5 37.5C43.8 38.8 43.8 40.9 42.5 42.2C41.2 43.5 39.1 43.5 37.8 42.2L31 36V63C31 64.933 29.433 66.5 27.5 66.5C25.567 66.5 24 64.933 24 63V48H22V63C22 64.933 20.433 66.5 18.5 66.5C16.567 66.5 15 64.933 15 63V45L12.8 42.8C11.5 41.5 11.5 39.4 12.8 38.1L13 33Z" fill="#F8FAFC" />
+          <svg viewBox="0 0 88 76" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Percikan koneksi di atas -->
+            <path d="M44 8V14M36 11L39 16M52 11L49 16" stroke="#FDE68A" stroke-width="2.2" stroke-linecap="round" />
 
-            <!-- Orang Kanan (Emas Hangat) -->
-            <circle cx="60" cy="16" r="7" fill="#FBBF24" />
-            <path d="M71 33C71 28.5817 67.4183 25 63 25H57C53.5 25 50.5 27.2 48.8 30.2L41.5 37.5C40.2 38.8 40.2 40.9 41.5 42.2C42.8 43.5 44.9 43.5 46.2 42.2L53 36V63C53 64.933 54.567 66.5 56.5 66.5C58.433 66.5 60 64.933 60 63V48H62V63C62 64.933 63.567 66.5 65.5 66.5C67.433 66.5 69 64.933 69 63V45L71.2 42.8C72.5 41.5 72.5 39.4 71.2 38.1L71 33Z" fill="#FBBF24" />
+            <!-- Anggota Kiri (Putih Gading) -->
+            <circle cx="26" cy="24" r="7.5" fill="#F8FAFC" />
+            <path d="M13 56V45C13 38.9249 17.9249 34 24 34H28C32.2 34 35.8 36.3 37.6 39.8L43.5 45.5" stroke="#F8FAFC" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M13 56V45C13 38.9249 17.9249 34 24 34H28C31.5 34 34.5 36.5 35.5 39.8V56H13Z" fill="#F8FAFC" />
+
+            <!-- Anggota Kanan (Emas Hangat) -->
+            <circle cx="62" cy="24" r="7.5" fill="#FBBF24" />
+            <path d="M75 56V45C75 38.9249 70.0751 34 64 34H60C55.8 34 52.2 36.3 50.4 39.8L44.5 45.5" stroke="#FBBF24" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M75 56V45C75 38.9249 70.0751 34 64 34H60C56.5 34 53.5 36.5 52.5 39.8V56H75Z" fill="#FBBF24" />
+
+            <!-- Simpul Jabat Tangan di Tengah -->
+            <circle cx="44" cy="45.5" r="4.5" fill="#FDE047" stroke="#78350F" stroke-width="1.8" />
           </svg>
         </div>
 
-        <!-- Foto Utama Mahasiswi PKM (Ukuran Medium Proporsional) -->
+        <!-- Ikon Melayang 3 (Baru): Proposal & Riset PKM -->
+        <div class="floating-icon icon-doc" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="14" y="10" width="36" height="44" rx="6" fill="#FFFBEB" stroke="#92400E" stroke-width="2" />
+            <path d="M38 10V20C38 21.1046 38.8954 22 40 22H50" stroke="#92400E" stroke-width="2" stroke-linejoin="round" />
+            <line x1="22" y1="28" x2="42" y2="28" stroke="#B45309" stroke-width="2.5" stroke-linecap="round" />
+            <line x1="22" y1="35" x2="42" y2="35" stroke="#D97706" stroke-width="2.5" stroke-linecap="round" />
+            <line x1="22" y1="42" x2="33" y2="42" stroke="#D97706" stroke-width="2.5" stroke-linecap="round" />
+            <!-- Lencana centang -->
+            <circle cx="45" cy="45" r="9" fill="#FBBF24" stroke="#78350F" stroke-width="2" />
+            <path d="M41.5 45L44 47.5L49 42.5" stroke="#78350F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+
+        <!-- Ikon Melayang 4 (Baru): Target Lolos Pendanaan / PIMNAS -->
+        <div class="floating-icon icon-target" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="32" cy="34" r="20" fill="#FEF2F2" stroke="#991B1B" stroke-width="2.5" />
+            <circle cx="32" cy="34" r="13" fill="#FFFFFF" stroke="#DC2626" stroke-width="2.5" />
+            <circle cx="32" cy="34" r="6" fill="#FBBF24" stroke="#991B1B" stroke-width="2" />
+            <!-- Anak panah menancap tepat di tengah -->
+            <path d="M49 17L33 33" stroke="#FDE047" stroke-width="2.8" stroke-linecap="round" />
+            <path d="M45 15H51V21" stroke="#FDE047" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+
+        <!-- Foto Utama Mahasiswi PKM -->
         <div class="character-wrapper">
           <img
             src="talent1.png"
