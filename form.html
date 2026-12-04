@@ -15,17 +15,14 @@
          SISI KIRI (50%): FOTO TIM PENUH + ELEMEN EDITORIAL
          ===================================================================== -->
     <section class="left-visual-pane">
-      <!-- Foto Utama Tim PKM -->
-      <img src="assets/pkm-corner.png" alt="Tim PKM Corner UII" class="left-full-photo" />
+      <img src="pkm-corner.png" alt="Tim PKM Corner UII" class="left-full-photo" />
 
-      <!-- Logo Pojok Kiri Atas -->
       <div class="brand-logos">
-        <img src="assets/logo-dk.png" alt="Logo Direktorat Pembinaan Kemahasiswaan UII" class="logo-item" />
+        <img src="logo-dk.png" alt="Logo Direktorat Pembinaan Kemahasiswaan UII" class="logo-item" />
         <span class="logo-divider"></span>
-        <img src="assets/logo-pkm.png" alt="Logo PKM Corner UII" class="logo-item" />
+        <img src="logo-pkm.png" alt="Logo PKM Corner UII" class="logo-item" />
       </div>
 
-      <!-- Elemen Editorial di Ruang Dinding Putih -->
       <div class="editorial-overlay">
         <div class="script-wrapper">
           <span class="script-eyebrow">Siap berkolaborasi di PKM?</span>
@@ -46,13 +43,11 @@
     <section class="right-form-pane">
       <div class="bg-dot-pattern"></div>
 
-      <!-- Navigasi Pojok Kanan Atas -->
       <header class="right-top-nav">
         <a href="slide2.html" class="btn-outline">Kembali</a>
         <a href="direktori.html" class="btn-nav">Lihat Direktori</a>
       </header>
 
-      <!-- Kartu Input Form General -->
       <div class="form-container">
         <form class="form-card" id="pkmRegistrationForm">
           <div class="form-grid">
@@ -64,7 +59,7 @@
 
             <div class="form-group">
               <label for="studentId">NIM</label>
-              <input type="text" id="studentId" name="nim" required />
+              <input type="text" id="studentId" name="nim" inputmode="numeric" required />
             </div>
 
             <!-- Baris 2: Akademik -->
@@ -72,14 +67,14 @@
               <label for="faculty">Fakultas</label>
               <select id="faculty" name="fakultas" required>
                 <option value="" disabled selected></option>
-                <option value="FTI">Teknologi Industri (FTI)</option>
-                <option value="FTSP">Teknik Sipil & Perencanaan (FTSP)</option>
-                <option value="FIAI">Ilmu Agama Islam (FIAI)</option>
-                <option value="FBE">Bisnis & Ekonomika (FBE)</option>
-                <option value="FH">Hukum (FH)</option>
-                <option value="FK">Kedokteran (FK)</option>
-                <option value="FMIPA">Matematika & Ilmu Pengetahuan Alam (FMIPA)</option>
-                <option value="FPSB">Psikologi & Ilmu Sosial Budaya (FPSB)</option>
+                <option value="FTI">FTI</option>
+                <option value="FTDI">FTDI</option>
+                <option value="FIAI">FIAI</option>
+                <option value="FBE">FBE</option>
+                <option value="FH">FH</option>
+                <option value="FK">FK</option>
+                <option value="FMIPA">FMIPA</option>
+                <option value="FPSB">FPSB</option>
               </select>
             </div>
 
@@ -88,10 +83,10 @@
               <input type="text" id="major" name="prodi" required />
             </div>
 
-            <!-- Baris 3: Kontak (Hanya Email Students UII) -->
+            <!-- Baris 3: Email Students Auto-fill dari NIM -->
             <div class="form-group full-width">
-              <label for="email">Email Students UII</label>
-              <input type="email" id="email" name="email" required />
+              <label for="email">Email Students UII (Otomatis dari NIM)</label>
+              <input type="email" id="email" name="email" readonly required />
             </div>
 
             <!-- Baris 4: Status Kesiapan & Skema PKM -->
@@ -144,9 +139,25 @@
               <input type="text" id="skills" name="keahlian" required />
             </div>
 
+            <!-- Baris Baru: Media Sosial & Portofolio (OPSIONAL) -->
+            <div class="form-group">
+              <label for="instagram">Username Instagram (Opsional)</label>
+              <input type="text" id="instagram" name="instagram" placeholder="@username" />
+            </div>
+
+            <div class="form-group">
+              <label for="linkedin">Link LinkedIn (Opsional)</label>
+              <input type="url" id="linkedin" name="linkedin" placeholder="https://linkedin.com/in/..." />
+            </div>
+
+            <div class="form-group full-width">
+              <label for="portfolio">Link Portofolio / CV / Karya (Opsional)</label>
+              <input type="url" id="portfolio" name="portofolio" placeholder="https://..." />
+            </div>
+
             <!-- Baris Gambaran Ide / Catatan -->
             <div class="form-group full-width">
-              <label for="ideShort">Gambaran Singkat Ide / Catatan Partner</label>
+              <label for="ideShort">Gambaran Singkat Ide / Catatan Partner (Opsional)</label>
               <textarea id="ideShort" name="deskripsi_ide" rows="3"></textarea>
             </div>
 
@@ -162,9 +173,11 @@
     </section>
   </main>
 
-  <!-- Script Toggle Kolom Khusus & Kirim Data ke Google Sheets -->
   <script>
-    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx7thKwhRnCMmd8Y3ZFGa3JrZ_7Vj6BKsuu8xrrAzX4tuFSVXhbEdKaSZGPMzwPxF8L/exec';
+    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwbHdcUHn_bSQQvxIX-oavFyPQldHiiAa8rJqsq5ro2t30BVEu3ZSOjHggMvJnVGnwc/exec';
+
+    const studentIdInput = document.getElementById('studentId');
+    const emailInput = document.getElementById('email');
 
     const ideaStatusSelect = document.getElementById('ideaStatus');
     const memberCountGroup = document.getElementById('memberCountGroup');
@@ -178,23 +191,26 @@
     const formElement = document.getElementById('pkmRegistrationForm');
     const submitBtn = formElement.querySelector('.btn-submit-primary');
 
+    // Auto-isi Email Students UII saat NIM diketik
+    studentIdInput.addEventListener('input', function () {
+      const cleanNim = this.value.replace(/\s+/g, '').trim();
+      emailInput.value = cleanNim ? `${cleanNim}@students.uii.ac.id` : '';
+    });
+
     // Toggle kolom berdasarkan status kesiapan ide
     ideaStatusSelect.addEventListener('change', function () {
       const hasIdea = this.value === 'punya_ide';
 
       if (hasIdea) {
-        // Munculkan jumlah & kriteria anggota
         memberCountGroup.classList.remove('hidden');
         memberCriteriaGroup.classList.remove('hidden');
         memberNeedsInput.setAttribute('required', 'required');
         memberCriteriaInput.setAttribute('required', 'required');
 
-        // Sembunyikan kolom keahlian/peran yang dikuasai
         skillsGroup.classList.add('hidden');
         skillsInput.removeAttribute('required');
         skillsInput.value = '';
       } else {
-        // Sembunyikan jumlah & kriteria anggota
         memberCountGroup.classList.add('hidden');
         memberCriteriaGroup.classList.add('hidden');
         memberNeedsInput.removeAttribute('required');
@@ -202,7 +218,6 @@
         memberNeedsInput.value = '';
         memberCriteriaInput.value = '';
 
-        // Tampilkan kembali kolom keahlian/peran yang dikuasai
         skillsGroup.classList.remove('hidden');
         skillsInput.setAttribute('required', 'required');
       }

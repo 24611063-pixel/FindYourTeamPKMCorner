@@ -523,7 +523,7 @@
   </main>
 
   <script>
-    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx7thKwhRnCMmd8Y3ZFGa3JrZ_7Vj6BKsuu8xrrAzX4tuFSVXhbEdKaSZGPMzwPxF8L/exec';
+    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwbHdcUHn_bSQQvxIX-oavFyPQldHiiAa8rJqsq5ro2t30BVEu3ZSOjHggMvJnVGnwc/exec';
     const directoryGrid = document.getElementById('directoryGrid');
     const totalCounter = document.getElementById('totalCounter');
     const searchInput = document.getElementById('searchInput');
@@ -620,11 +620,10 @@
 
             ${skillBlockHTML}
             ${criteriaBlockHTML}
-
-            <p class="idea-desc">${deskripsi}</p>
+<p class="idea-desc">${deskripsi}</p>
 
             <div class="card-footer">
-              <a href="mailto:${email}?subject=${mailSubject}&body=${mailBody}" class="btn-contact-email">
+              <a href="https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}&su=${mailSubject}&body=${mailBody}" target="_blank" rel="noopener noreferrer" class="btn-contact-email">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                   <rect x="2" y="4" width="20" height="16" rx="2"></rect>
                   <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
