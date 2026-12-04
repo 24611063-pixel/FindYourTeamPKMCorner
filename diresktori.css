@@ -427,3 +427,51 @@ body {
     grid-template-columns: 1fr;
   }
 }
+@media (max-width: 768px) {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Paksa semua pembungkus utama mengikuti lebar layar HP */
+  header, main, section, .container, .directory-container, .filter-bar {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Rapikan navbar direktori di HP */
+  header, .top-bar {
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+  }
+
+  header img, .logo-item {
+    height: 22px !important;
+    width: auto !important;
+  }
+
+  header a, header button, .btn-nav {
+    padding: 7px 12px !important;
+    font-size: 0.78rem !important;
+    white-space: nowrap !important;
+  }
+
+  /* Perkecil judul besar agar tidak melebar keluar layar */
+  h1 {
+    font-size: 1.75rem !important;
+    line-height: 1.2 !important;
+    word-wrap: break-word !important;
+  }
+
+  /* Buat kolom pencarian & dropdown filter bertumpuk rapi ke bawah */
+  input, select {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
