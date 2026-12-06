@@ -15,8 +15,11 @@
       --text-white: #ffffff;
       --brand-gold: #fbbf24;
       --brand-gold-hover: #f59e0b;
-      --card-surface: rgba(108, 14, 21, 0.48);
-      --card-surface-top: rgba(132, 18, 27, 0.56);
+      /* Permukaan solid bersih tanpa transparansi */
+      --card-surface: #580b11;
+      --card-border: #721920;
+      --field-surface: #3b0408;
+      --field-border: #661c22;
     }
 
     * {
@@ -43,7 +46,7 @@
     .bg-dot-pattern {
       position: fixed;
       inset: 0;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1.5px, transparent 1.5px);
+      background-image: radial-gradient(#66151b 1.5px, transparent 1.5px);
       background-size: 26px 26px;
       pointer-events: none;
       z-index: 1;
@@ -74,7 +77,7 @@
     .logo-divider {
       width: 1px;
       height: 32px;
-      background-color: rgba(255, 255, 255, 0.2);
+      background-color: #721920;
     }
 
     .nav-actions {
@@ -93,17 +96,18 @@
       font-weight: 600;
       border-radius: 99px;
       text-decoration: none;
-      transition: all 0.22s ease;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
     }
 
     .btn-outline {
-      border: 1px solid rgba(255, 255, 255, 0.28);
+      background-color: var(--field-surface);
+      border: 1px solid var(--field-border);
       color: var(--text-white);
     }
 
     .btn-outline:hover {
-      background: rgba(255, 255, 255, 0.08);
-      border-color: rgba(255, 255, 255, 0.55);
+      background-color: var(--card-surface);
+      border-color: #8f2931;
     }
 
     .btn-nav {
@@ -113,7 +117,6 @@
 
     .btn-nav:hover {
       background-color: var(--brand-gold-hover);
-      transform: translateY(-1px);
     }
 
     /* Kontainer Utama Direktori */
@@ -130,8 +133,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: rgba(251, 191, 36, 0.16);
-      border: 1px solid rgba(251, 191, 36, 0.5);
+      background-color: var(--card-surface);
+      border: 1px solid var(--card-border);
       color: #fef3c7;
       padding: 0.85rem 1.25rem;
       border-radius: 12px;
@@ -185,14 +188,14 @@
     .directory-subtitle {
       margin-top: 0.45rem;
       font-size: 0.94rem;
-      color: rgba(255, 255, 255, 0.78);
+      color: #e8d5d7;
       max-width: 620px;
     }
 
     .stats-pill {
       padding: 0.5rem 1.1rem;
-      background: rgba(42, 3, 6, 0.6);
-      border: 1px solid rgba(251, 191, 36, 0.3);
+      background-color: var(--field-surface);
+      border: 1px solid var(--field-border);
       border-radius: 99px;
       font-size: 0.84rem;
       font-weight: 600;
@@ -216,14 +219,14 @@
     .search-box svg {
       position: absolute;
       left: 0.95rem;
-      color: rgba(255, 255, 255, 0.5);
+      color: #a87b7f;
       pointer-events: none;
     }
 
     .search-box input {
       width: 100%;
-      background-color: rgba(42, 3, 6, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      background-color: var(--field-surface);
+      border: 1px solid var(--field-border);
       color: var(--text-white);
       padding: 0.72rem 0.95rem 0.72rem 2.55rem;
       font-size: 0.86rem;
@@ -233,13 +236,13 @@
     }
 
     .search-box input::placeholder {
-      color: rgba(255, 255, 255, 0.45);
+      color: #a87b7f;
     }
 
     .filter-bar select {
       width: 100%;
-      background-color: rgba(42, 3, 6, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      background-color: var(--field-surface);
+      border: 1px solid var(--field-border);
       color: var(--text-white);
       padding: 0.72rem 2.1rem 0.72rem 0.9rem;
       font-size: 0.86rem;
@@ -254,7 +257,7 @@
     }
 
     .search-box input:focus, .filter-bar select:focus {
-      border-color: var(--brand-gold);
+      border-color: #9e353e;
     }
 
     .filter-bar select option {
@@ -273,28 +276,26 @@
       grid-column: 1 / -1;
       text-align: center;
       padding: 3.5rem 1.5rem;
-      background: var(--card-surface);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background-color: var(--card-surface);
+      border: 1px solid var(--card-border);
       border-radius: 16px;
-      color: rgba(255, 255, 255, 0.78);
+      color: #e8d5d7;
     }
 
     .profile-card {
       display: flex;
       flex-direction: column;
-      background: linear-gradient(155deg, var(--card-surface-top) 0%, var(--card-surface) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-radius: 18px;
+      background-color: var(--card-surface);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
       padding: 1.45rem;
-      box-shadow: 0 16px 36px rgba(18, 1, 3, 0.42);
-      transition: transform 0.22s ease, border-color 0.22s ease;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
     }
 
     .profile-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(251, 191, 36, 0.42);
+      background-color: #610d14;
+      border-color: #8f2931;
     }
 
     .card-top {
@@ -313,32 +314,35 @@
     }
 
     .badge-gold {
-      background-color: rgba(251, 191, 36, 0.18);
+      background-color: var(--field-surface);
       color: var(--brand-gold);
-      border: 1px solid rgba(251, 191, 36, 0.4);
+      border: 1px solid var(--field-border);
     }
 
     .badge-soft {
-      background-color: rgba(255, 255, 255, 0.12);
+      background-color: #6b141b;
       color: #ffffff;
+      border: 1px solid #821d26;
     }
 
     .badge-outline {
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      color: rgba(255, 255, 255, 0.88);
+      background-color: var(--field-surface);
+      border: 1px solid var(--field-border);
+      color: #f3e4e5;
     }
 
     .scheme-tag {
       font-size: 0.75rem;
       font-weight: 700;
-      color: rgba(255, 255, 255, 0.75);
-      background: rgba(42, 3, 6, 0.55);
+      color: #f3e4e5;
+      background-color: var(--field-surface);
+      border: 1px solid var(--field-border);
       padding: 0.25rem 0.65rem;
       border-radius: 6px;
     }
 
     .card-identity {
-      margin-bottom: 0.9rem;
+      margin-bottom: 0.85rem;
     }
 
     .student-name {
@@ -350,7 +354,7 @@
 
     .student-meta {
       font-size: 0.82rem;
-      color: rgba(255, 255, 255, 0.72);
+      color: #d6b8bb;
       margin-top: 0.22rem;
     }
 
@@ -366,27 +370,58 @@
       font-weight: 500;
       padding: 0.24rem 0.65rem;
       border-radius: 6px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      color: rgba(255, 255, 255, 0.92);
+      background-color: var(--field-surface);
+      border: 1px solid var(--field-border);
+      color: #f5e6e7;
     }
 
-    .criteria-box {
-      font-size: 0.8rem;
-      color: #fde68a;
-      background: rgba(42, 3, 6, 0.55);
-      border-left: 2.5px solid var(--brand-gold);
-      padding: 0.55rem 0.75rem;
-      border-radius: 6px;
-      margin-bottom: 0.85rem;
+    /* Teks Kriteria bersih menyatu tanpa kotak transparan / garis kuning */
+    .criteria-text {
+      font-size: 0.84rem;
+      line-height: 1.5;
+      color: #f5e6e7;
+      margin-bottom: 0.8rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .criteria-text strong {
+      color: var(--brand-gold);
     }
 
     .idea-desc {
       font-size: 0.85rem;
       line-height: 1.55;
-      color: rgba(255, 255, 255, 0.85);
+      color: #ead3d5;
       flex: 1;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Indikator Tautan & Detail di Kartu */
+    .card-links-hint {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+      color: #d6b8bb;
+      margin-bottom: 0.95rem;
+    }
+
+    .has-links-info {
+      color: #f3e4e5;
+      font-weight: 500;
+    }
+
+    .detail-cue {
+      color: var(--brand-gold);
+      font-weight: 600;
+      white-space: nowrap;
     }
 
     .card-footer {
@@ -406,19 +441,219 @@
       font-weight: 700;
       text-decoration: none;
       border-radius: 10px;
-      transition: all 0.2s ease;
+      transition: background-color 0.2s ease;
     }
 
     .btn-contact-email:hover {
       background-color: var(--brand-gold-hover);
     }
 
+    /* MODAL DETAIL PROFIL (SOLID) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: #1c0204;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+
+    .modal-backdrop.hidden {
+      display: none;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 600px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background-color: var(--card-surface);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 1.75rem;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      padding-bottom: 1.1rem;
+      border-bottom: 1px solid var(--card-border);
+      margin-bottom: 1.25rem;
+    }
+
+    .modal-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .modal-name {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .modal-meta {
+      font-size: 0.88rem;
+      color: #d6b8bb;
+      margin-top: 0.25rem;
+    }
+
+    .btn-close-modal {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background-color: var(--field-surface);
+      border: 1px solid var(--field-border);
+      color: #ffffff;
+      font-size: 1.25rem;
+      line-height: 1;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .btn-close-modal:hover {
+      background-color: #6b141b;
+    }
+
+    .modal-section {
+      margin-bottom: 1.25rem;
+    }
+
+    .modal-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--brand-gold);
+      margin-bottom: 0.45rem;
+    }
+
+    .modal-text {
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: #f5e6e7;
+      white-space: pre-line;
+    }
+
+    .modal-links-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 0.65rem;
+    }
+
+    .social-link-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.65rem 0.9rem;
+      background-color: var(--field-surface);
+      border: 1px solid var(--field-border);
+      border-radius: 10px;
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .social-link-btn:hover {
+      background-color: #6b141b;
+      border-color: #8f2931;
+    }
+
+    .social-link-btn span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .modal-footer {
+      display: flex;
+      gap: 0.75rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--card-border);
+    }
+
+    .btn-copy-email {
+      padding: 0 1.1rem;
+      height: 40px;
+      background-color: var(--field-surface);
+      border: 1px solid var(--field-border);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-copy-email:hover {
+      background-color: #6b141b;
+    }
+
+    /* Responsive */
     @media (max-width: 1024px) {
       .filter-bar {
         grid-template-columns: 1fr 1fr;
       }
+
       .directory-grid {
         grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      html, body {
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow-x: hidden !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      header, main, section, .container, .directory-container, .filter-bar {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+        box-sizing: border-box !important;
+      }
+
+      header, .top-bar {
+        flex-wrap: wrap !important;
+        gap: 10px !important;
+      }
+
+      header img, .logo-item {
+        height: 22px !important;
+        width: auto !important;
+      }
+
+      header a, header button, .btn-nav {
+        padding: 7px 12px !important;
+        font-size: 0.78rem !important;
+        white-space: nowrap !important;
+      }
+
+      h1 {
+        font-size: 1.75rem !important;
+        line-height: 1.2 !important;
+        word-wrap: break-word !important;
+      }
+
+      input, select {
+        width: 100% !important;
+        max-width: 100% !important;
       }
     }
 
@@ -426,18 +661,24 @@
       .top-navbar {
         padding: 1.25rem 1.5rem;
       }
+
       .directory-wrapper {
         padding: 0.5rem 1.5rem 3rem;
       }
+
       .filter-bar, .directory-grid {
         grid-template-columns: 1fr;
+      }
+
+      .modal-footer {
+        flex-direction: column;
       }
     }
   </style>
 </head>
 <body>
   <div class="bg-gradient-base"></div>
-  <div class="bg-dot-pattern"></div>
+  
 
   <!-- Header Navigasi -->
   <header class="top-navbar">
@@ -466,7 +707,7 @@
         <span class="script-eyebrow">Temukan rekan satu frekuensi</span>
         <h1 class="directory-title">Direktori Kolaborator <span class="gold-text">PKM UII</span></h1>
         <p class="directory-subtitle">
-          Jelajahi profil mahasiswa lintas fakultas yang siap berkolaborasi dan hubungi langsung melalui Email Students UII.
+          Klik kartu profil untuk melihat biodata lengkap, CV, dan media sosial kandidat, atau hubungi langsung melalui Email Students UII.
         </p>
       </div>
 
@@ -500,22 +741,24 @@
         <option value="PKM-KC">PKM-KC</option>
         <option value="PKM-KI">PKM-KI</option>
         <option value="PKM-VGK">PKM-VGK</option>
-        <option value="PKM-VGK">PKM-GFT</option>
-        <option value="PKM-VGK">PKM-AI</option>
+        <option value="PKM-GFT">PKM-GFT</option>
+        <option value="PKM-AI">PKM-AI</option>
         <option value="Fleksibel">Fleksibel</option>
       </select>
 
       <select id="filterFaculty">
         <option value="ALL">Semua Fakultas</option>
         <option value="FTI">FTI</option>
-        <option value="FTSP">FTDI</option>
+        <option value="FTSP">FTSP</option>
+        <option value="FTDI">FTDI</option>
         <option value="FIAI">FIAI</option>
         <option value="FBE">FBE</option>
         <option value="FH">FH</option>
         <option value="FK">FK</option>
         <option value="FMIPA">FMIPA</option>
-        <option value="FPSB">FP</option>
-        <option value="FPSB">FISB</option>
+        <option value="FPSB">FPSB</option>
+        <option value="FP">FP</option>
+        <option value="FISB">FISB</option>
       </select>
     </section>
 
@@ -524,6 +767,29 @@
       <div class="state-message" id="loadingState">Mengambil data terbaru dari direktori...</div>
     </section>
   </main>
+
+  <!-- Modal Detail Biodata Lengkap -->
+  <div class="modal-backdrop hidden" id="profileModal" role="dialog" aria-modal="true" aria-labelledby="modalStudentName">
+    <div class="modal-dialog" id="modalDialog">
+      <div class="modal-header">
+        <div>
+          <div class="modal-badges" id="modalBadges"></div>
+          <h2 class="modal-name" id="modalStudentName">Nama Mahasiswa</h2>
+          <p class="modal-meta" id="modalStudentMeta">Fakultas • Prodi (NIM)</p>
+        </div>
+        <button type="button" class="btn-close-modal" id="closeModalBtn" aria-label="Tutup detail">×</button>
+      </div>
+
+      <div class="modal-body" id="modalBody"></div>
+
+      <div class="modal-footer">
+        <a href="#" target="_blank" rel="noopener noreferrer" class="btn-contact-email" id="modalEmailBtn">
+          Hubungi via Email
+        </a>
+        <button type="button" class="btn-copy-email" id="modalCopyEmailBtn">Salin Email</button>
+      </div>
+    </div>
+  </div>
 
   <script>
     const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwbHdcUHn_bSQQvxIX-oavFyPQldHiiAa8rJqsq5ro2t30BVEu3ZSOjHggMvJnVGnwc/exec';
@@ -536,7 +802,18 @@
     const successToast = document.getElementById('successToast');
     const closeToast = document.getElementById('closeToast');
 
+    // Elemen Modal
+    const profileModal = document.getElementById('profileModal');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const modalBadges = document.getElementById('modalBadges');
+    const modalStudentName = document.getElementById('modalStudentName');
+    const modalStudentMeta = document.getElementById('modalStudentMeta');
+    const modalBody = document.getElementById('modalBody');
+    const modalEmailBtn = document.getElementById('modalEmailBtn');
+    const modalCopyEmailBtn = document.getElementById('modalCopyEmailBtn');
+
     let allProfiles = [];
+    let currentFilteredProfiles = [];
 
     // Notifikasi saat baru selesai daftar dari form.html
     const urlParams = new URLSearchParams(window.location.search);
@@ -551,7 +828,7 @@
 
     function getStatusBadge(item) {
       if (item.status_ide === 'punya_ide') {
-        const count = item.anggota_dibutuhkan ? `Butuh ${item.anggota_dibutuhkan} Anggota` : 'Punya Ide';
+        const count = item.anggota_dibutuhkan ? `Butuh ${escapeHTML(item.anggota_dibutuhkan)} Anggota` : 'Punya Ide';
         return `<span class="badge badge-gold">${count}</span>`;
       }
       if (item.status_ide === 'siap_gabung') {
@@ -568,7 +845,164 @@
         .replace(/"/g, '"');
     }
 
+    // Normalisasi format URL (Instagram, LinkedIn, CV) agar selalu valid sebagai hyperlink
+    function normalizeExternalUrl(rawValue, type) {
+      const val = String(rawValue || '').trim();
+      if (!val || val === '-' || val.toLowerCase() === 'tidak ada') return null;
+
+      if (type === 'instagram') {
+        if (/^https?:\/\//i.test(val)) {
+          return { url: val, label: val.replace(/^https?:\/\/(www\.)?instagram\.com\//i, '@').replace(/\/$/, '') };
+        }
+        const handle = val.replace(/^@/, '').replace(/\/$/, '');
+        return { url: `https://instagram.com/${encodeURIComponent(handle)}`, label: `@${handle}` };
+      }
+
+      const fullUrl = /^https?:\/\//i.test(val) ? val : `https://${val}`;
+      if (type === 'linkedin') {
+        return { url: fullUrl, label: 'Profil LinkedIn' };
+      }
+      return { url: fullUrl, label: 'Lihat CV / Portofolio' };
+    }
+
+    // Ambil nilai kolom tautan dari berbagai kemungkinan nama header Google Sheets
+    function extractProfileLinks(item) {
+      const rawIg = item.instagram || item.ig || item.username_instagram || '';
+      const rawLinkedin = item.linkedin || item.link_linkedin || '';
+      const rawCv = item.cv || item.link_cv || item.portofolio || item.link_portofolio || '';
+
+      return {
+        ig: normalizeExternalUrl(rawIg, 'instagram'),
+        linkedin: normalizeExternalUrl(rawLinkedin, 'linkedin'),
+        cv: normalizeExternalUrl(rawCv, 'cv')
+      };
+    }
+
+    function openProfileModal(item) {
+      const nama = escapeHTML(item.nama);
+      const nim = escapeHTML(item.nim);
+      const fakultas = escapeHTML(item.fakultas);
+      const prodi = escapeHTML(item.prodi);
+      const skema = escapeHTML(item.skema);
+      const email = String(item.email || '').trim();
+      const deskripsi = escapeHTML(item.deskripsi_ide || 'Terbuka untuk berdiskusi dan menyusun proposal PKM bersama.');
+      const kriteria = escapeHTML(item.kriteria_anggota);
+      const skillsArray = String(item.keahlian || '')
+        .split(',')
+        .map(s => s.trim())
+        .filter(Boolean);
+
+      modalBadges.innerHTML = `${getStatusBadge(item)} <span class="scheme-tag">${skema}</span>`;
+      modalStudentName.textContent = item.nama || 'Mahasiswa UII';
+      modalStudentMeta.textContent = `${item.fakultas || '-'} • ${item.prodi || '-'} (${item.nim || '-'})`;
+
+      let bodySections = `
+        <div class="modal-section">
+          <span class="modal-label">Deskripsi Ide / Rencana Kolaborasi</span>
+          <p class="modal-text">${deskripsi}</p>
+        </div>
+      `;
+
+      if (kriteria) {
+        bodySections += `
+          <div class="modal-section">
+            <span class="modal-label">Kriteria Anggota yang Dicari</span>
+            <p class="modal-text">${kriteria}</p>
+          </div>
+        `;
+      }
+
+      if (skillsArray.length > 0) {
+        bodySections += `
+          <div class="modal-section">
+            <span class="modal-label">Keahlian / Peran yang Dikuasai</span>
+            <div class="skill-list">
+              ${skillsArray.map(skill => `<span class="skill-tag">${escapeHTML(skill)}</span>`).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      const links = extractProfileLinks(item);
+      const linkButtons = [];
+
+      if (links.ig) {
+        linkButtons.push(`
+          <a href="${escapeHTML(links.ig.url)}" target="_blank" rel="noopener noreferrer" class="social-link-btn">
+            <span>Instagram: ${escapeHTML(links.ig.label)} ↗</span>
+          </a>
+        `);
+      }
+
+      if (links.linkedin) {
+        linkButtons.push(`
+          <a href="${escapeHTML(links.linkedin.url)}" target="_blank" rel="noopener noreferrer" class="social-link-btn">
+            <span>${escapeHTML(links.linkedin.label)} ↗</span>
+          </a>
+        `);
+      }
+
+      if (links.cv) {
+        linkButtons.push(`
+          <a href="${escapeHTML(links.cv.url)}" target="_blank" rel="noopener noreferrer" class="social-link-btn">
+            <span>${escapeHTML(links.cv.label)} ↗</span>
+          </a>
+        `);
+      }
+
+      if (linkButtons.length > 0) {
+        bodySections += `
+          <div class="modal-section">
+            <span class="modal-label">Tautan Profil & Portofolio</span>
+            <div class="modal-links-grid">${linkButtons.join('')}</div>
+          </div>
+        `;
+      }
+
+      bodySections += `
+        <div class="modal-section" style="margin-bottom: 0;">
+          <span class="modal-label">Email Students UII</span>
+          <p class="modal-text">${escapeHTML(email)}</p>
+        </div>
+      `;
+
+      modalBody.innerHTML = bodySections;
+
+      const mailSubject = encodeURIComponent(`[Kolaborasi PKM UII] Ajakan Tim untuk ${item.nama}`);
+      const mailBody = encodeURIComponent(
+        `Halo ${item.nama},\n\nSaya melihat profilmu di Direktori PKM Corner UII (Skema ${item.skema}) dan tertarik untuk berdiskusi mengenai kolaborasi tim PKM.\n\nSalam,\n[Nama & Prodi Kamu]`
+      );
+      modalEmailBtn.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}&su=${mailSubject}&body=${mailBody}`;
+
+      modalCopyEmailBtn.textContent = 'Salin Email';
+      modalCopyEmailBtn.onclick = () => {
+        navigator.clipboard.writeText(email).then(() => {
+          modalCopyEmailBtn.textContent = 'Tersalin!';
+          setTimeout(() => { modalCopyEmailBtn.textContent = 'Salin Email'; }, 2000);
+        });
+      };
+
+      profileModal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProfileModal() {
+      profileModal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    closeModalBtn.addEventListener('click', closeProfileModal);
+    profileModal.addEventListener('click', (e) => {
+      if (e.target === profileModal) closeProfileModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !profileModal.classList.contains('hidden')) {
+        closeProfileModal();
+      }
+    });
+
     function renderCards(profiles) {
+      currentFilteredProfiles = profiles;
       totalCounter.textContent = `${profiles.length} Mahasiswa Terdaftar`;
 
       if (profiles.length === 0) {
@@ -580,7 +1014,7 @@
         return;
       }
 
-      directoryGrid.innerHTML = profiles.map((item) => {
+      directoryGrid.innerHTML = profiles.map((item, idx) => {
         const nama = escapeHTML(item.nama);
         const nim = escapeHTML(item.nim);
         const fakultas = escapeHTML(item.fakultas);
@@ -590,7 +1024,6 @@
         const deskripsi = escapeHTML(item.deskripsi_ide || 'Terbuka untuk berdiskusi dan menyusun proposal PKM bersama.');
         const kriteria = escapeHTML(item.kriteria_anggota);
 
-        // Hanya render tag keahlian jika bukan role "punya_ide" dan datanya ada
         const skillsArray = String(item.keahlian || '')
           .split(',')
           .map(s => s.trim())
@@ -601,8 +1034,18 @@
           : '';
 
         const criteriaBlockHTML = (item.status_ide === 'punya_ide' && kriteria)
-          ? `<div class="criteria-box"><strong>Kriteria dicari:</strong> ${kriteria}</div>`
+          ? `<p class="criteria-text"><strong>Kriteria dicari:</strong> ${kriteria}</p>`
           : '';
+
+        const links = extractProfileLinks(item);
+        const availableLinks = [];
+        if (links.ig) availableLinks.push('IG');
+        if (links.cv) availableLinks.push('CV');
+        if (links.linkedin) availableLinks.push('LinkedIn');
+
+        const linkSummaryText = availableLinks.length > 0
+          ? `Tersedia: ${availableLinks.join(' • ')}`
+          : 'Biodata lengkap';
 
         const mailSubject = encodeURIComponent(`[Kolaborasi PKM UII] Ajakan Tim untuk ${item.nama}`);
         const mailBody = encodeURIComponent(
@@ -610,7 +1053,7 @@
         );
 
         return `
-          <article class="profile-card">
+          <article class="profile-card" data-profile-index="${idx}" tabindex="0" role="button" aria-label="Lihat profil lengkap ${nama}">
             <div class="card-top">
               ${getStatusBadge(item)}
               <span class="scheme-tag">${skema}</span>
@@ -623,10 +1066,15 @@
 
             ${skillBlockHTML}
             ${criteriaBlockHTML}
-<p class="idea-desc">${deskripsi}</p>
+            <p class="idea-desc">${deskripsi}</p>
+
+            <div class="card-links-hint">
+              <span class="has-links-info">${linkSummaryText}</span>
+              <span class="detail-cue">Lihat Detail </span>
+            </div>
 
             <div class="card-footer">
-              <a href="https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}&su=${mailSubject}&body=${mailBody}" target="_blank" rel="noopener noreferrer" class="btn-contact-email">
+              <a href="https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}&su=${mailSubject}&body=${mailBody}" target="_blank" rel="noopener noreferrer" class="btn-contact-email" onclick="event.stopPropagation()">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                   <rect x="2" y="4" width="20" height="16" rx="2"></rect>
                   <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
@@ -638,6 +1086,29 @@
         `;
       }).join('');
     }
+
+    // Event delegation saat kartu diklik atau ditekan Enter
+    directoryGrid.addEventListener('click', (e) => {
+      if (e.target.closest('.btn-contact-email')) return;
+      const card = e.target.closest('.profile-card');
+      if (!card) return;
+      const idx = Number(card.dataset.profileIndex);
+      if (currentFilteredProfiles[idx]) {
+        openProfileModal(currentFilteredProfiles[idx]);
+      }
+    });
+
+    directoryGrid.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        const card = e.target.closest('.profile-card');
+        if (!card || e.target.closest('.btn-contact-email')) return;
+        e.preventDefault();
+        const idx = Number(card.dataset.profileIndex);
+        if (currentFilteredProfiles[idx]) {
+          openProfileModal(currentFilteredProfiles[idx]);
+        }
+      }
+    });
 
     function applyFilters() {
       const keyword = searchInput.value.toLowerCase().trim();

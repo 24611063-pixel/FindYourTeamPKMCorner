@@ -30,14 +30,7 @@ body {
   z-index: 0;
 }
 
-.bg-dot-pattern {
-  position: fixed;
-  inset: 0;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1.5px, transparent 1.5px);
-  background-size: 26px 26px;
-  pointer-events: none;
-  z-index: 1;
-}
+
 
 /* Header Navigasi */
 .top-navbar {
@@ -272,19 +265,38 @@ body {
 .profile-card {
   display: flex;
   flex-direction: column;
-  background: linear-gradient(155deg, var(--card-surface-top) 0%, var(--card-surface) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-radius: 18px;
+  /* Gradasi permukaan solid yang sedikit lebih terang dari background */
+  background: linear-gradient(180deg, #660F17 0%, #560A11 100%);
+  /* Garis pinggir marun netral, bukan kuning */
+  border: 1px solid #7A1E26;
+  /* Pantulan cahaya tipis di sisi atas kartu (efek kartu fisik tebal) */
+  border-top: 1px solid #992B35;
+  /* Bayangan gelap solid di bawah agar kartu terangkat dari background */
+  box-shadow: 0 12px 24px #260204;
+  border-radius: 16px;
   padding: 1.45rem;
-  box-shadow: 0 16px 36px rgba(18, 1, 3, 0.42);
-  transition: transform 0.22s ease, border-color 0.22s ease;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .profile-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(251, 191, 36, 0.42);
+  transform: translateY(-3px);
+  background: linear-gradient(180deg, #70121B 0%, #5E0C13 100%);
+  border-color: #962832;
+  border-top-color: #B53843;
+  box-shadow: 0 16px 30px #1F0103;
+}
+
+.detail-cue {
+  color: var(--brand-gold);
+  font-weight: 600;
+  white-space: nowrap;
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.profile-card:hover .detail-cue {
+  transform: translateX(3px);
 }
 
 .card-top {
